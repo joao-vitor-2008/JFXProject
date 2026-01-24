@@ -16,7 +16,7 @@ public class CalculatorController {
     @FXML
     HBox resBox;
 
-    Pattern validateInput = Pattern.compile("([\\-+]?\\d+(.\\d+)?)([\\-/+[*]{0-2}^]\\d+(\\.\\d+)?)+");
+    Pattern validateInput = Pattern.compile("([\\-+]?\\d+(.\\d+)?)([\\-/+*{0-2}^]\\d+(\\.\\d+)?)+");
     Pattern findOperator = Pattern.compile("[\\-/*+^%]");
     Pattern findNumbers = Pattern.compile("\\d+(\\.\\d+)?");
 
@@ -36,8 +36,6 @@ public class CalculatorController {
             while (numbersMatcher.find()) {
                 numbersArray.add(numbersMatcher.group());
             }
-
-            int maxOpsArrayLenght = opsArray.indexOf(opsArray.getLast());
 
             while (!opsArray.isEmpty()) {
                 int timesIndex = opsArray.indexOf("*");
@@ -84,7 +82,7 @@ public class CalculatorController {
             }
 
             resBox.getChildren().clear();
-            resBox.getChildren().add(new Label(numbersArray.get(0)));
+            resBox.getChildren().add(new Label(numbersArray.getFirst()));
         } else {
             resBox.getChildren().clear();
             resBox.getChildren().add(new Label("try type something like 12+5"));
