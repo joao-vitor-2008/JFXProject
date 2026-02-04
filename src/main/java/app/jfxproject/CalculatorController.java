@@ -8,7 +8,6 @@ import javafx.scene.layout.HBox;
 import java.util.ArrayList;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import java.math.*;
 
 public class CalculatorController {
     @FXML
