@@ -19,10 +19,16 @@ public class CalculatorController {
     Pattern findOperator = Pattern.compile("[\\-/*+^%]");
     Pattern findNumbers = Pattern.compile("\\d+(\\.\\d+)?");
 
+    Pattern findParentheses = Pattern.compile("\\(([\\-+]?\\d+(.\\d+)?)([\\-/+*{0-2}^]\\d+(\\.\\d+)?)+\\)");
+    Pattern findSquareBrackets = Pattern.compile("\\[\\]");
+    Pattern findBraces = Pattern.compile("");
+
     @FXML
     protected void calculate() {
+        // remove spaces and replace , by . and ** by ^. this prevents errors due to unknow signals
         String sentence = textField.getText().trim().replace(",", ".").replace("**", "^");
 //        String sentence = ("10*2");
+
         if (validateInput.matcher(sentence).matches()) {
             Matcher opsMatcher = findOperator.matcher(sentence);
             Matcher numbersMatcher = findNumbers.matcher(sentence);
@@ -43,6 +49,13 @@ public class CalculatorController {
                 int plusIndex = opsArray.indexOf("+");
                 int powerIndex = opsArray.indexOf("^");
 
+                if (powerIndex != -1) {
+                    double result = Math.pow(Double.parseDouble(numbersArray.get(powerIndex)), Double.parseDouble(numbersArray.get(powerIndex + 1)));
+                    opsArray.remove(powerIndex);
+                    numbersArray.remove(powerIndex);
+                    numbersArray.remove(powerIndex);
+                    numbersArray.add(powerIndex, String.valueOf(result));
+                }
                 if (timesIndex != -1) {
                     double result = Double.parseDouble(numbersArray.get(timesIndex)) * Double.parseDouble(numbersArray.get(timesIndex + 1));
                     opsArray.remove(timesIndex);
@@ -71,17 +84,12 @@ public class CalculatorController {
                     numbersArray.remove(plusIndex);
                     numbersArray.add(plusIndex, String.valueOf(result));
                 }
-                if (powerIndex != -1) {
-                    double result = Math.pow(Double.parseDouble(numbersArray.get(powerIndex)), Double.parseDouble(numbersArray.get(powerIndex + 1)));
-                    opsArray.remove(powerIndex);
-                    numbersArray.remove(powerIndex);
-                    numbersArray.remove(powerIndex);
-                    numbersArray.add(powerIndex, String.valueOf(result));
-                }
             }
-
             resBox.getChildren().clear();
             resBox.getChildren().add(new Label(numbersArray.getFirst()));
+
+            textField.clear();
+            textField.setText(numbersArray.getFirst());
         } else {
             resBox.getChildren().clear();
             resBox.getChildren().add(new Label("try type something like 12+5"));
